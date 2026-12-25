@@ -6,6 +6,7 @@ import com.prosperitysmp.npc.config.EconomyLimits;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.RentReservationRepository.Reserved;
 import com.prosperitysmp.npc.economy.TransferJournal.Handle;
@@ -65,7 +66,7 @@ final class LinkedAccountsHarness implements AutoCloseable {
     static LinkedAccountsHarness boot(String name) throws Exception {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0);
-        DB db = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        DB db = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         Database database = null;
         try {
             db.start();

@@ -11,6 +11,7 @@ import com.prosperitysmp.npc.commerce.ItemDeliveryEvidence;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -43,7 +44,7 @@ class ItemCustodyRepositoryIT {
 
     @BeforeAll static void boot() throws Exception {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
-        mariaDb = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
+        mariaDb = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
         String schema = "npc_custody_" + UUID.randomUUID().toString().replace("-", "");
         mariaDb.createDB(schema);
         database = new Database();

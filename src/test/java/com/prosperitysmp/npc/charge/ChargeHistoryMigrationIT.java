@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
@@ -27,7 +28,7 @@ class ChargeHistoryMigrationIT {
 
     @BeforeAll static void boot() throws Exception {
         var config = DBConfigurationBuilder.newBuilder().setPort(0).addArg("--bind-address=127.0.0.1");
-        maria = DB.newEmbeddedDB(config.build());
+        maria = TestMariaDb.create(config.build());
         maria.start();
         port = config.getPort();
     }

@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
@@ -28,7 +29,7 @@ class TenantMoodRepositoryIT {
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
         cfg.setBaseDir(java.nio.file.Files.createTempDirectory("npc-mood-maria-").toFile());
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_mood_" + UUID.randomUUID().toString().replace("-", "");

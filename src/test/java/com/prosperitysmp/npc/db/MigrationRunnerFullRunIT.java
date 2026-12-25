@@ -44,7 +44,7 @@ class MigrationRunnerFullRunIT {
     static void boot(@TempDir Path data) throws Exception {
         config = DBConfigurationBuilder.newBuilder();
         config.setPort(0);
-        mariaDb = DB.newEmbeddedDB(config.addArg("--bind-address=127.0.0.1").build());
+        mariaDb = TestMariaDb.create(config.addArg("--bind-address=127.0.0.1").build());
         mariaDb.start();
         mariaDb.createDB("prosperity_npc");
         database = new Database();

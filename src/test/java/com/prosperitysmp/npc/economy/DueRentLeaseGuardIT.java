@@ -7,6 +7,7 @@ import com.prosperitysmp.npc.arm.OwnershipFence;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.property.DueRentLeases;
 import com.prosperitysmp.npc.property.GuardedRentHarness;
@@ -56,7 +57,7 @@ class DueRentLeaseGuardIT {
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
         cfg.setBaseDir(java.nio.file.Files.createTempDirectory("npc-rent-lease-maria-").toFile());
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_rent_lease_" + UUID.randomUUID().toString().replace("-", "");

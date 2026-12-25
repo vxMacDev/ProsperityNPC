@@ -2,6 +2,7 @@ package com.prosperitysmp.npc.it;
 
 import ch.vorburger.mariadb4j.DB;
 import ch.vorburger.mariadb4j.DBConfigurationBuilder;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
@@ -23,7 +24,7 @@ class MariaDb4jBootIT {
     void embeddedMariaDbBootsAndAnswers() throws Exception {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0); // pick a free port
-        DB db = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        DB db = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         db.start();
         try {
             db.createDB("probe");
