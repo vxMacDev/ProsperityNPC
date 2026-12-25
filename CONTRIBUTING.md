@@ -19,9 +19,11 @@ The build steps are in [README.md](README.md#building-from-source). The short ve
 
 1. Install JDK 25.
 2. Put the jars listed in [libs/README.md](libs/README.md) in `libs/`.
-3. Run `./gradlew build`. It runs every test. The integration tests start their own MariaDB.
+3. Run `./gradlew build`. The integration tests start their own MariaDB.
+4. Run the adapter tests:
+   `./gradlew :adapter-griefprevention:test :adapter-realty:test -Padapters`.
 
-Every pull request runs the same build on GitHub. It has to pass before a change is merged.
+Every pull request runs both on GitHub. They have to pass before a change is merged.
 
 ## What a good pull request looks like
 
