@@ -8,6 +8,7 @@ import com.prosperitysmp.npc.commerce.ItemCustody.Source;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.property.Property;
 import com.prosperitysmp.npc.property.PropertyRepository;
@@ -43,7 +44,7 @@ class AccountingProjectionCommerceIT {
 
     @BeforeAll static void boot() throws Exception {
         DBConfigurationBuilder cfg=DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
-        mariaDb=DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
+        mariaDb=TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
         String schema="npc_projection_"+UUID.randomUUID().toString().replace("-",""); mariaDb.createDB(schema);
         database=new Database(); database.connect(new DatabaseSettings("localhost",cfg.getPort(),schema,"root","",6,10_000L));
         for(String name:List.of("V1__initial_schema.sql","V2__resident_identity.sql","V3__purchase_receipts.sql",

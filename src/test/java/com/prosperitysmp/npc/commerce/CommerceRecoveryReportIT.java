@@ -8,6 +8,7 @@ import com.prosperitysmp.npc.commerce.ItemCustody.Source;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.db.V40Fixture;
 import com.prosperitysmp.npc.economy.TransferProof.Observation;
@@ -55,7 +56,7 @@ class CommerceRecoveryReportIT {
         cfg.setPort(0);
         baseDir = Files.createTempDirectory("npc-recovery-report-it-");
         cfg.setBaseDir(baseDir.toFile());
-        mariaDb = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
+        mariaDb = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
         String schema = "npc_recovery_" + UUID.randomUUID().toString().replace("-", ""); mariaDb.createDB(schema);
         database = new Database();
         database.connect(new DatabaseSettings("localhost", cfg.getPort(), schema, "root", "", 6, 10_000L));

@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.property.Property;
 import com.prosperitysmp.npc.property.PropertyRepository;
@@ -26,7 +27,7 @@ public final class BillsTestDatabase implements AutoCloseable {
 
     public static BillsTestDatabase boot(String prefix) throws Exception {
         var config = DBConfigurationBuilder.newBuilder().setPort(0).addArg("--bind-address=127.0.0.1");
-        DB maria = DB.newEmbeddedDB(config.build());
+        DB maria = TestMariaDb.create(config.build());
         maria.start();
         Database database = null;
         try {

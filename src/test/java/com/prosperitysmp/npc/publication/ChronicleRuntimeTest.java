@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.market.HousingMoveRepository;
 import com.prosperitysmp.npc.market.HousingMoveRequest;
@@ -58,7 +59,7 @@ class ChronicleRuntimeTest {
 
     @BeforeAll static void boot() throws Exception {
         var cfg=DBConfigurationBuilder.newBuilder(); cfg.setPort(0); cfg.setBaseDir(Files.createTempDirectory("npc-chronicle-runtime-").toFile());
-        maria=DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); maria.start();
+        maria=TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); maria.start();
         String schema="npc_chruntime_"+UUID.randomUUID().toString().replace("-",""); maria.createDB(schema);
         connection=new DatabaseSettings("localhost",cfg.getPort(),schema,"root","",6,10000);
         database=new Database(); database.connect(connection);

@@ -6,6 +6,7 @@ import com.prosperitysmp.npc.charge.meter.MeterRead;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.BillPayments;
 import com.prosperitysmp.npc.economy.AccountLinkRepository;
@@ -57,7 +58,7 @@ class ChargeInvoiceIT {
 
     @BeforeAll static void boot() throws Exception {
         var config = DBConfigurationBuilder.newBuilder().setPort(0).addArg("--bind-address=127.0.0.1");
-        maria = DB.newEmbeddedDB(config.build());
+        maria = TestMariaDb.create(config.build());
         maria.start();
         String schema = "npc_bill_test_" + UUID.randomUUID().toString().replace("-", "");
         maria.createDB(schema);

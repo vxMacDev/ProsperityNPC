@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.EconomyEvent;
 import com.prosperitysmp.npc.economy.EconomyEventRepository;
@@ -66,7 +67,7 @@ class PropertyTimestampIT {
         cfg.setPort(0);
         cfg.addArg("--bind-address=127.0.0.1");
         cfg.addArg("--default-time-zone=+09:00");
-        mariaDb = DB.newEmbeddedDB(cfg.build());
+        mariaDb = TestMariaDb.create(cfg.build());
         mariaDb.start();
         port = cfg.getPort();
         schema = "npc_timestamp_" + UUID.randomUUID().toString().replace("-", "");

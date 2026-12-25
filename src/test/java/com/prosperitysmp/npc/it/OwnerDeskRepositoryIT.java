@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.EconomyEvent;
 import com.prosperitysmp.npc.economy.EconomyEventRepository;
@@ -71,7 +72,7 @@ class OwnerDeskRepositoryIT {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0);
         cfg.addArg("--bind-address=127.0.0.1");
-        mariaDb = DB.newEmbeddedDB(cfg.build());
+        mariaDb = TestMariaDb.create(cfg.build());
         mariaDb.start();
         schema = "npc_owner_desk_" + UUID.randomUUID().toString().replace("-", "");
         try (Connection bootstrap = java.sql.DriverManager.getConnection(
