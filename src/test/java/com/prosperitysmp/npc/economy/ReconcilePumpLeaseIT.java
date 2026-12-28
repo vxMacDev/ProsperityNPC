@@ -7,6 +7,7 @@ import com.prosperitysmp.npc.arm.OwnershipFence;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.property.OwnershipReconcilePump;
 import com.prosperitysmp.npc.property.Property;
@@ -50,7 +51,7 @@ class ReconcilePumpLeaseIT {
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
         cfg.setBaseDir(java.nio.file.Files.createTempDirectory("npc-pump-lease-maria-").toFile());
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_pump_lease_" + UUID.randomUUID().toString().replace("-", "");

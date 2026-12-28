@@ -13,6 +13,7 @@ import com.prosperitysmp.npc.commerce.ItemDeliveryEvidence;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.economy.TransferProof.Observation;
 import com.prosperitysmp.npc.resident.ResidentCatalogue;
 import com.prosperitysmp.npc.resident.ResidentRepository;
@@ -53,7 +54,7 @@ class CommerceOrderRepositoryIT {
     @BeforeAll static void boot() throws Exception {
         DBConfigurationBuilder cfg=DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
         cfg.setBaseDir(Files.createTempDirectory("npc-commerce-it-").toFile());
-        mariaDb=DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
+        mariaDb=TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); mariaDb.start();
         String schema="npc_commerce_"+UUID.randomUUID().toString().replace("-",""); mariaDb.createDB(schema);
         settings=new DatabaseSettings("localhost",cfg.getPort(),schema,"root","",6,10_000L);
         database=new Database(); database.connect(settings);

@@ -3,6 +3,7 @@ package com.prosperitysmp.npc.it;
 import ch.vorburger.mariadb4j.DB;
 import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.*;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.publication.PublicOccupancyRepository;
 import com.prosperitysmp.npc.publication.PublicOccupancySnapshot.Approval;
 import com.zaxxer.hikari.HikariDataSource;
@@ -30,7 +31,7 @@ class PublicOccupancyRepositoryIT {
 
     @BeforeAll static void start() throws Exception {
         var config = DBConfigurationBuilder.newBuilder(); config.setPort(0);
-        maria = DB.newEmbeddedDB(config.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(config.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_publication_" + UUID.randomUUID().toString().replace("-", "");

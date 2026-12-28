@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.property.PropertyRepository.RentChange.Outcome;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +34,7 @@ class RentChangeDelayIT {
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
         cfg.setBaseDir(java.nio.file.Files.createTempDirectory("npc-rent-delay-maria-").toFile());
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_rent_delay_" + UUID.randomUUID().toString().replace("-", "");

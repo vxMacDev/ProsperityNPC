@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.PurchaseRepository;
 import com.prosperitysmp.npc.economy.PurchaseRequest;
@@ -57,7 +58,7 @@ class AutoCareRepositoryIT {
     @BeforeAll static void start() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder().setPort(0)
                 .setBaseDir(Files.createTempDirectory("npc-autocare-maria-").toFile());
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build()); maria.start();
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build()); maria.start();
         String schema = "npc_autocare_" + UUID.randomUUID().toString().replace("-", "");
         maria.createDB(schema);
         database = new Database();

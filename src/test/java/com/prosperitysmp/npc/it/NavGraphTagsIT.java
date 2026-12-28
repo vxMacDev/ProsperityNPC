@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.nav.NavGraph;
 import com.prosperitysmp.npc.nav.NavGraphRepository;
@@ -61,7 +62,7 @@ class NavGraphTagsIT {
     static void bootDatabase() throws Exception {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0);
-        mariaDb = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        mariaDb = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         mariaDb.start();
         schemaName = "npc_nav_tags_" + UUID.randomUUID().toString().replace("-", "");
         mariaDb.createDB(schemaName);

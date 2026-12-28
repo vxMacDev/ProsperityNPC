@@ -6,6 +6,7 @@ import com.prosperitysmp.npc.commerce.ItemCollectionEvidence;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.resident.RelationshipMemory;
 import com.prosperitysmp.npc.resident.ResidentCast;
@@ -64,7 +65,7 @@ abstract class ContractItBase {
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0);
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start();
             String schema = "npc_contracts_" + UUID.randomUUID().toString().replace("-", "");

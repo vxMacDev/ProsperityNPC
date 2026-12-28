@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import ch.vorburger.mariadb4j.DB;
 import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.*;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.market.*;
 import java.nio.charset.StandardCharsets;
 import java.time.*;
@@ -20,7 +21,7 @@ class PremiumBroadcastLookupIT {
 
     @BeforeAll static void start() throws Exception {
         var config = DBConfigurationBuilder.newBuilder(); config.setPort(0);
-        server = DB.newEmbeddedDB(config.addArg("--bind-address=127.0.0.1").build()); server.start();
+        server = TestMariaDb.create(config.addArg("--bind-address=127.0.0.1").build()); server.start();
         String schema = "npc_pbl_" + UUID.randomUUID().toString().replace("-", ""); server.createDB(schema);
         db = new Database(); db.connect(new DatabaseSettings("localhost", config.getPort(), schema, "root", "", 6, 10000));
         var migrations = MigrationRunner.class.getDeclaredField("MIGRATIONS"); migrations.setAccessible(true);

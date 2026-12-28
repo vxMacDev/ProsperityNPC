@@ -3,6 +3,7 @@ package com.prosperitysmp.npc.it;
 import ch.vorburger.mariadb4j.DB;
 import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.resident.ResidentCatalogue;
 import org.junit.jupiter.api.AfterAll;
@@ -79,7 +80,7 @@ class DevUpgradeIT {
         ensureTracker.setAccessible(true);
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder();
         cfg.setPort(0);
-        mariaDb = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        mariaDb = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             mariaDb.start();
             url = "jdbc:mariadb://localhost:" + cfg.getPort() + "/";

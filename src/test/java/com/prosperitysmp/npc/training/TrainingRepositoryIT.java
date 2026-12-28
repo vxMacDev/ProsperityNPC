@@ -6,6 +6,7 @@ import com.prosperitysmp.npc.clock.EconomyClock;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.resident.ResidentCatalogue;
 import com.prosperitysmp.npc.resident.ResidentRepository;
@@ -66,7 +67,7 @@ class TrainingRepositoryIT {
 
     @BeforeAll static void boot() throws Exception {
         var cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
-        maria = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             maria.start(); maria.createDB(SCHEMA);
             settings = new DatabaseSettings("localhost", cfg.getPort(), SCHEMA, "root", "", 8, 10_000);

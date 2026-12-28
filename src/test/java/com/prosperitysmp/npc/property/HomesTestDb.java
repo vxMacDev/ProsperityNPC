@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 
 import java.io.InputStream;
@@ -27,7 +28,7 @@ public final class HomesTestDb implements AutoCloseable {
         var fixture = new HomesTestDb();
         try {
             var config = DBConfigurationBuilder.newBuilder().setPort(0).addArg("--bind-address=127.0.0.1");
-            fixture.maria = DB.newEmbeddedDB(config.build());
+            fixture.maria = TestMariaDb.create(config.build());
             fixture.maria.start();
             String schema = prefix + UUID.randomUUID().toString().replace("-", "");
             fixture.maria.createDB(schema);

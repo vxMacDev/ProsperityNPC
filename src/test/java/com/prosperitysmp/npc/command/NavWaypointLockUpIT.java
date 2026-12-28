@@ -5,6 +5,7 @@ import ch.vorburger.mariadb4j.DBConfigurationBuilder;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.nav.NavGraphRepository;
 import com.prosperitysmp.npc.nav.waypoint.WaypointCodec;
 import com.prosperitysmp.npc.nav.waypoint.WaypointSet;
@@ -57,7 +58,7 @@ class NavWaypointLockUpIT {
     @BeforeAll static void start() throws Exception {
         var config = DBConfigurationBuilder.newBuilder();
         config.setPort(0);
-        maria = DB.newEmbeddedDB(config.addArg("--bind-address=127.0.0.1").build());
+        maria = TestMariaDb.create(config.addArg("--bind-address=127.0.0.1").build());
         maria.start();
         port = config.getPort();
     }

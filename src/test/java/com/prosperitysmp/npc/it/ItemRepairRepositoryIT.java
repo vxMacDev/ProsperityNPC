@@ -9,6 +9,7 @@ import com.prosperitysmp.npc.commerce.ItemCustodyRepository;
 import com.prosperitysmp.npc.db.Database;
 import com.prosperitysmp.npc.db.DatabaseSettings;
 import com.prosperitysmp.npc.db.MigrationRunner;
+import com.prosperitysmp.npc.db.TestMariaDb;
 import com.prosperitysmp.npc.db.Uuids;
 import com.prosperitysmp.npc.economy.ItemRepairQuote;
 import com.prosperitysmp.npc.economy.ItemRepairRepository;
@@ -92,7 +93,7 @@ class ItemRepairRepositoryIT {
 
     @BeforeAll static void boot() throws Exception {
         DBConfigurationBuilder cfg = DBConfigurationBuilder.newBuilder(); cfg.setPort(0);
-        mariaDb = DB.newEmbeddedDB(cfg.addArg("--bind-address=127.0.0.1").build());
+        mariaDb = TestMariaDb.create(cfg.addArg("--bind-address=127.0.0.1").build());
         try {
             mariaDb.start();
             String schema = "npc_items_" + UUID.randomUUID().toString().replace("-", "");
