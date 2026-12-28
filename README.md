@@ -526,8 +526,9 @@ The jar is written to `build/libs/`. `./gradlew test` runs the unit and integrat
 integration tests start their own MariaDB, so you don't need one installed. The Citizens test is skipped
 when Citizens' library jars are not in `libs/`.
 
-- The GriefPrevention adapter's tests run with `-Padapters`. The Realty adapter's tests run with `-Padapters`
-  too. Neither can be built into a jar from this tree yet. See [docs/ADAPTERS.md](docs/ADAPTERS.md) before you build an adapter.
+- The GriefPrevention and Realty adapter tests run with `-Padapters`. The Realty adapter jar builds with
+  `./gradlew :adapter-realty:build -Padapters`. The GriefPrevention adapter cannot be built into a jar from
+  this tree yet. See [docs/ADAPTERS.md](docs/ADAPTERS.md) before you build an adapter.
 - `./gradlew seamFaultChecks` breaks the swappable parts on purpose in 10 places and checks the tests
   catch each one. `./gradlew billFaultChecks` does the same for billing in 24 places.
   [tools/faults/README.md](tools/faults/README.md) explains both.
